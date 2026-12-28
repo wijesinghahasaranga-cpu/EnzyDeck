@@ -10,6 +10,7 @@
       --card: #141B24;
       --cyan: #00E5FF;
       --green: #00E676;
+      --amber: #FFB300;
       --text: #EBF4F8;
       --muted: #8AA1B1;
     }
@@ -19,12 +20,12 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
-      padding: 24px;
+      padding: 32px 18px;
     }
     .container {
-      max-width: 720px;
+      max-width: 780px;
       width: 100%;
       background: var(--card);
       border: 1px solid rgba(0, 229, 255, 0.35);
@@ -59,7 +60,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
     .btn {
       display: flex;
@@ -75,18 +76,75 @@
     .btn:hover { transform: translateY(-2px); opacity: 0.92; }
     .btn-pc { background: var(--cyan); color: #0B0F14; }
     .btn-android { background: var(--green); color: #0B0F14; }
-    .btn span { font-size: 0.8rem; font-weight: 500; opacity: 0.8; margin-top: 4px; }
-    .features {
+    .btn span { font-size: 0.8rem; font-weight: 500; opacity: 0.85; margin-top: 4px; }
+
+    .section-box {
       text-align: left;
       background: var(--bg);
       border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 24px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      border: 1px solid #1E2A38;
     }
-    .features h3 { color: var(--cyan); font-size: 0.95rem; margin-bottom: 10px; }
+    .section-box h3 {
+      color: var(--cyan);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    /* Setup Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .step-num {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-content strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+    .step-content p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Tip Box */
+    .tip-box {
+      text-align: left;
+      background: rgba(255, 179, 0, 0.08);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+    .tip-box strong { color: var(--amber); font-size: 0.9rem; }
+    .tip-box p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-top: 4px; }
+
     .features ul { list-style: none; color: var(--muted); font-size: 0.92rem; line-height: 1.9; }
     .features li::before { content: "✔ "; color: var(--green); font-weight: bold; }
-    footer { font-size: 0.82rem; color: var(--muted); }
+
+    footer { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
     footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
@@ -109,7 +167,53 @@
       </a>
     </div>
 
-    <div class="features">
+    <div class="section-box">
+      <h3>How to Setup &amp; Play (Step-by-Step Guide)</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Install on Windows PC</strong>
+            <p>Download and run <b>ZestControlBridge_Setup.exe</b>. Follow the prompts (Next → Install). The required <b>ViGEmBus virtual controller driver</b> is installed automatically in the background—no Python or extra tools needed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Install on Android Phone</strong>
+            <p>Download and open <b>ZestControlBridge_v1.4.1.apk</b> on your Android phone. If asked, allow <b>"Install unknown apps"</b> to complete the installation.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Connect to the Same Network</strong>
+            <p>Make sure both your PC and phone are connected to the same Wi-Fi network (or turn on your phone's <b>Mobile Hotspot</b> and connect your PC to it).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Generate QR Code on PC</strong>
+            <p>Open <b>ZestControlBridge PC Server</b> from your desktop. Choose <b>Xbox 360 (PC Games)</b> or <b>DualShock 4</b> mode, then click <b>Generate QR</b> on any available player slot (1–8).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Scan &amp; Start Playing!</strong>
+            <p>Open the <b>ZestControlBridge</b> app on your phone, tap to scan the QR code on your PC screen, pick your controller layout, and enjoy wireless gaming with real rumble.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 Quick Connection Tip</strong>
+      <p>If it says "Not on the same Wi-Fi", unplug any Ethernet cable, turn off any VPN on your PC, and set your Wi-Fi / Hotspot network profile in Windows Settings to <b>Private</b>.</p>
+    </div>
+
+    <div class="section-box features">
       <h3>Key Features</h3>
       <ul>
         <li>Up to 8 simultaneous players over local Wi-Fi / Hotspot</li>
