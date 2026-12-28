@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZestControlBridge – Wireless PC Controller Bridge</title>
+  <style>
+    :root {
+      --bg: #0B0F14;
+      --card: #141B24;
+      --cyan: #00E5FF;
+      --green: #00E676;
+      --text: #EBF4F8;
+      --muted: #8AA1B1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.08);
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 230, 118, 0.12);
+      color: var(--green);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    p.desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 18px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-pc { background: var(--cyan); color: #0B0F14; }
+    .btn-android { background: var(--green); color: #0B0F14; }
+    .btn span { font-size: 0.8rem; font-weight: 500; opacity: 0.8; margin-top: 4px; }
+    .features {
+      text-align: left;
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .features h3 { color: var(--cyan); font-size: 0.95rem; margin-bottom: 10px; }
+    .features ul { list-style: none; color: var(--muted); font-size: 0.92rem; line-height: 1.9; }
+    .features li::before { content: "✔ "; color: var(--green); font-weight: bold; }
+    footer { font-size: 0.82rem; color: var(--muted); }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ZestControlBridge</h1>
+    <div class="badge">v1.4.1 • Zest-Labs</div>
+    <p class="desc">
+      Turn up to 8 Android smartphones into ultra-low-latency Xbox 360 &amp; DualShock 4 wireless PC game controllers with AES-256 encrypted QR pairing and real game rumble.
+    </p>
+
+    <div class="downloads">
+      <a class="btn btn-pc" href="https://github.com/wijesinghahasaranga-cpu/ZestControlBridge/releases/download/v1.4.1/ZestControlBridge_Setup.exe">
+        Download PC Server (.exe)
+        <span>Windows All-in-One Installer • 40 MB</span>
+      </a>
+      <a class="btn btn-android" href="https://github.com/wijesinghahasaranga-cpu/ZestControlBridge/releases/download/v1.4.1/ZestControlBridge_v1.4.1.apk">
+        Download Android App (.apk)
+        <span>Android Smartphone Client • 34.2 MB</span>
+      </a>
+    </div>
+
+    <div class="features">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Up to 8 simultaneous players over local Wi-Fi / Hotspot</li>
+        <li>AES-256 encrypted one-time QR pairing</li>
+        <li>Native Xbox 360 (XInput) &amp; DualShock 4 modes</li>
+        <li>Real game vibration / rumble feedback</li>
+        <li>All-in-One PC Installer (includes ViGEmBus driver automatically)</li>
+      </ul>
+    </div>
+
+    <footer>
+      Developed by <strong>W. A. Kushan Hasaranga Wijesingha</strong> •
+      <a href="https://github.com/wijesinghahasaranga-cpu/ZestControlBridge" target="_blank">GitHub Repository</a>
+    </footer>
+  </div>
+</body>
+</html>
